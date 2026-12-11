@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: att-align
+    runtime: static
+    buildCommand: corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
